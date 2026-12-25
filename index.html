@@ -182,8 +182,9 @@ scream(){const t=AC.currentTime,o=AC.createOscillator(),l=AC.createOscillator(),
 l.frequency.value=13;depth.gain.value=50;l.connect(depth);depth.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.05);g.gain.linearRampToValueAtTime(.6,t+1);g.gain.linearRampToValueAtTime(0,t+1.4);g.connect(AC.destination);
 for(const f of[950,1500,2900]){const q=AC.createBiquadFilter();q.type='bandpass';q.frequency.value=f;q.Q.value=5;o.connect(q);q.connect(g)}for(const x of[o,l]){x.start(t);x.stop(t+1.4)}}};
 const play=n=>{if(AC&&!muted)SFX[n]()};
-$('mute').onclick=e=>{e.target.blur();muted=!muted;e.target.textContent=muted?'🔇':'🔊';audio();if(muted&&AC)AC.suspend()};
-function start(){audio();play('flap');clearWaves();state='play';y=0;vy=6;score=earned=0;spawn=0;$('menu').hidden=$('shop').hidden=true;hud()}
+$('mute').onclick=e=>{e.target.blur();muted=!muted;e.target.textContent=muted?'🔇':'🔊';startSnd.muted=muted;audio();if(muted&&AC)AC.suspend()};
+const startSnd=new Audio('start.mp3');startSnd.preload='auto';
+function start(){audio();startSnd.muted=muted;startSnd.currentTime=0;startSnd.play().catch(()=>{});play('flap');clearWaves();state='play';y=0;vy=6;score=earned=0;spawn=0;$('menu').hidden=$('shop').hidden=true;hud()}
 function flap(){if(state=='play'){vy=7;play('flap')}else if(state=='menu')start()}
 function die(hit){if(hit)play('hit');setTimeout(()=>play('scream'),hit?130:0);state='over';vy=4;save.best=Math.max(save.best,score);store();setTimeout(()=>{if(state!='over')return;$('title').textContent='Bruchlandung';$('info').textContent=`${score} Punkte, ${earned} Münzen verdient. Rekord: ${save.best}`;$('start').textContent='Nochmal fliegen';$('menu').classList.remove('home');$('menu').hidden=false},700)}
 function newWave(x){const gap=Math.max(4.3,5.4-score*.04),c=rnd(-3,3),up=plane(),low=plane(),coin=add(scene,coinG,gold,[x,c,0]);
