@@ -266,24 +266,30 @@ const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t
 const hash=v=>[...v].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261);
 const wi=wings.map(w=>bird.children.indexOf(w));
 function dpanel(text,end){$('duel').hidden=false;$('dmsg').textContent=text;$('dagain').hidden=!end;$('dback').textContent=end?'Zurück':'Abbrechen'}
-function leaveLobby(){if(lobby){const l=lobby;lobby=null;sb.removeChannel(l)}}
-function leave(){leaveLobby();const d=D;D=null;if(d){clearTimeout(d.timer);clearInterval(d.cd);if(d.g)scene.remove(d.g);sb.removeChannel(d.ch)}$('duel').hidden=true;$('vs').textContent=''}
-function fail(){leave();dpanel('Keine Verbindung zum Server.',true)}
+function leaveLobby(){clearInterval(iv);if(lobby){const l=lobby;lobby=null;sb.removeChannel(l)}}
+function leave(){leaveLobby();const d=D;D=null;if(d){clearTimeout(d.timer);clearInterval(d.cd);clearInterval(d.hi);if(!d.done)cast(d.ch,'bye');if(d.g)scene.remove(d.g);d.sb.removeChannel(d.ch)}$('duel').hidden=true;$('vs').textContent=''}
+function fail(why){leave();state='search';$('menu').hidden=true;dpanel(`Keine Verbindung zum Server (${why}).`,true)}
+let iv;
+const cast=(c,event,payload={})=>c.send({type:'broadcast',event,payload});
 function findMatch(){goHome();state='search';$('menu').hidden=true;audio();
-if(!window.supabase)return fail();
-sb=sb||supabase.createClient('https://tpznpmviveidoadioapo.supabase.co',KEY,{realtime:{params:{eventsPerSecond:20}}});
-dpanel('Suche Gegner …');const me=uuid(),L=lobby=sb.channel('asf-lobby',{config:{presence:{key:me}}});
-L.on('presence',{event:'sync'},()=>{if(lobby!==L)return;const ids=Object.keys(L.presenceState()).sort(),i=ids.indexOf(me),o=ids[i^1];if(i<0||!o)return;leaveLobby();join(me,o)})
-.subscribe(st=>{if(lobby!==L)return;if(st=='SUBSCRIBED')L.track({a:1});else if(st=='CHANNEL_ERROR'||st=='TIMED_OUT')fail()})}
-function join(me,o){const id=[me,o].sort().join('_'),ch=sb.channel('asf-'+id,{config:{presence:{key:me}}});
-const d=D={ch,o,seed:hash(id),on:false,done:false,T:0,mT:Infinity,oT:Infinity,oSim:0,y:0,vy:0,at:0,send:0};
-ch.on('presence',{event:'sync'},()=>{const p=(ch.presenceState()[o]||[])[0];if(D===d&&p&&!d.cd)countdown(d,p)})
-.on('presence',{event:'leave'},({key})=>{if(D!==d||key!=o||d.done)return;if(!d.on)return findMatch();d.oT=d.mT<Infinity?d.oSim:0})
+if(!window.supabase)return fail('Bibliothek fehlt');
+sb=supabase.createClient('https://tpznpmviveidoadioapo.supabase.co',KEY,{auth:{persistSession:false},realtime:{params:{eventsPerSecond:20}}});
+dpanel('Verbinde …');const me=uuid(),L=lobby=sb.channel('asf-lobby2');
+const go=o=>{leaveLobby();join(me,o)};
+L.on('broadcast',{event:'m'},({payload:p})=>{if(lobby!==L||p.id==me)return;
+if(!p.to){if(me<p.id)cast(L,'m',{id:me,to:p.id})}else if(p.to==me){if(!p.ok)cast(L,'m',{id:me,to:p.id,ok:1});go(p.id)}})
+.subscribe(st=>{if(lobby!==L)return;if(st=='SUBSCRIBED'){dpanel('Verbunden. Suche Gegner …');const ping=()=>cast(L,'m',{id:me});ping();clearInterval(iv);iv=setInterval(ping,1000)}else if(st=='CHANNEL_ERROR'||st=='TIMED_OUT')fail(st)})}
+function join(me,o){const id=[me,o].sort().join('_'),ch=sb.channel('asf-'+id);
+const d=D={ch,sb,seed:hash(id),on:false,done:false,T:0,mT:Infinity,oT:Infinity,oSim:0,y:0,vy:0,at:0,send:0};
+dpanel('Gegner gefunden, verbinde …');
+ch.on('broadcast',{event:'hi'},({payload:p})=>{if(D===d&&!d.cd)countdown(d,p)})
+.on('broadcast',{event:'bye'},()=>{if(D!==d||d.done)return;if(!d.on)return findMatch();d.oT=d.mT<Infinity?d.oSim:0})
 .on('broadcast',{event:'s'},({payload:p})=>{d.at=performance.now();d.y=p.y;d.vy=p.vy;d.oSim=p.t;if(p.d!=null)d.oT=p.d})
-.subscribe(st=>{if(st=='SUBSCRIBED'&&D===d)ch.track({name:save.name||'Gast',look:look.o})});
-d.timer=setTimeout(()=>{if(D===d&&!d.cd)findMatch()},7000)}
+.subscribe(st=>{if(st=='SUBSCRIBED'&&D===d){const hi=()=>cast(ch,'hi',{name:save.name||'Gast',look:look.o});hi();d.hi=setInterval(hi,500)}});
+d.timer=setTimeout(()=>{if(D===d&&!d.cd)findMatch()},10000)}
+addEventListener('pagehide',()=>{if(D&&!D.done)cast(D.ch,'bye')});
 function countdown(d,p){d.name=String(p.name).slice(0,16);d.look=p.look;let n=3;const say=()=>dpanel(`Gegen ${d.name}. Start in ${n}`);say();
-d.cd=setInterval(()=>{if(--n)return say();clearInterval(d.cd);$('duel').hidden=true;start();d.rng=rng(d.seed);d.on=true;d.at=performance.now();
+d.cd=setInterval(()=>{if(--n)return say();clearInterval(d.cd);clearInterval(d.hi);$('duel').hidden=true;start();d.rng=rng(d.seed);d.on=true;d.at=performance.now();
 dress(d.look);d.g=bird.clone();dress(look.o);
 d.g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.envMap=null;m.userData={o:m.material.opacity};m.castShadow=false}});
 d.g.position.set(-3,0,.03);scene.add(d.g);$('vs').textContent='Du gegen '+d.name},1000)}
@@ -291,7 +297,7 @@ const send=()=>D.ch.send({type:'broadcast',event:'s',payload:{y,vy,t:D.T,d:D.mT<
 function finish(r){const d=D;d.done=true;send();if(state=='play'){record();save.best=Math.max(save.best,score)}
 if(r==1)save.coins+=250;store();state='result';clearWaves();d.g.visible=false;hud();$('menu').hidden=true;
 dpanel(r==1?'Gewonnen! +250 Münzen':r==-1?`Verloren. ${d.name} ist länger geflogen.`:r===0?'Unentschieden.':'Verbindung verloren. Keine Münzen.',true);
-setTimeout(()=>sb.removeChannel(d.ch),1500)}
+setTimeout(()=>d.sb.removeChannel(d.ch),1500)}
 function duelStep(dt){const d=D,g=d.g,now=performance.now();
 if(!d.done){if(state=='play')d.T+=dt;d.send-=dt;if(d.send<=0){d.send=.1;send()}
 const a=d.mT,b=d.oT;
