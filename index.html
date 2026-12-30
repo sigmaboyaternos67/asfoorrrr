@@ -274,11 +274,12 @@ const cast=(c,event,payload={})=>c.send({type:'broadcast',event,payload});
 function findMatch(){goHome();state='search';$('menu').hidden=true;audio();
 if(!window.supabase)return fail('Bibliothek fehlt');
 sb=supabase.createClient('https://tpznpmviveidoadioapo.supabase.co',KEY,{auth:{persistSession:false},realtime:{params:{eventsPerSecond:20}}});
-dpanel('Verbinde …');const me=uuid(),L=lobby=sb.channel('asf-lobby2');
+dpanel('v3: Verbinde …');const me=uuid(),L=lobby=sb.channel('asf-lobby2',{config:{broadcast:{self:true}}});
+let echo=0,heard=0;const upd=()=>dpanel(`v3: Verbunden. Suche Gegner … (Echo ${echo}, Gegner-Signale ${heard})`);
 const go=o=>{leaveLobby();join(me,o)};
-L.on('broadcast',{event:'m'},({payload:p})=>{if(lobby!==L||p.id==me)return;
+L.on('broadcast',{event:'m'},({payload:p})=>{if(lobby!==L)return;if(p.id==me){echo++;return upd()}heard++;upd();
 if(!p.to){if(me<p.id)cast(L,'m',{id:me,to:p.id})}else if(p.to==me){if(!p.ok)cast(L,'m',{id:me,to:p.id,ok:1});go(p.id)}})
-.subscribe(st=>{if(lobby!==L)return;if(st=='SUBSCRIBED'){dpanel('Verbunden. Suche Gegner …');const ping=()=>cast(L,'m',{id:me});ping();clearInterval(iv);iv=setInterval(ping,1000)}else if(st=='CHANNEL_ERROR'||st=='TIMED_OUT')fail(st)})}
+.subscribe(st=>{if(lobby!==L)return;if(st=='SUBSCRIBED'){upd();const ping=()=>cast(L,'m',{id:me});ping();clearInterval(iv);iv=setInterval(ping,1000)}else if(st=='CHANNEL_ERROR'||st=='TIMED_OUT')fail(st)})}
 function join(me,o){const id=[me,o].sort().join('_'),ch=sb.channel('asf-'+id);
 const d=D={ch,sb,seed:hash(id),on:false,done:false,T:0,mT:Infinity,oT:Infinity,oSim:0,y:0,vy:0,at:0,send:0};
 dpanel('Gegner gefunden, verbinde …');
