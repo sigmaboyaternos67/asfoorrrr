@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2f6fc4">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Limelight&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;--panel:#fffffff0;--text:#17263d;--soft:#e4ecf6;--go:#ff7a3d;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--panel:#142036f2;--text:#eef4ff;--soft:#263654;color-scheme:dark}}
@@ -56,6 +56,8 @@ button.go{background:var(--go);color:#fff}button.on{outline:3px solid var(--go)}
 #track b{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 auto;border-radius:50%;border:3px solid #8893a8;background:var(--soft);font-size:17px}
 #track .ok b{border-color:#ffd23f}#track .own b{border-color:#3cc46b}#track .sel b{box-shadow:0 0 0 3px var(--go)}
 #track{height:90px;margin:6px 30px 4px 6px}#bar{top:18px}#track b{width:52px;height:52px;overflow:hidden}#track img{width:100%;height:100%}
+body.ny #logo{font-family:Limelight,Fredoka,cursive;font-size:min(12.5vw,14vh,104px);-webkit-text-stroke:.12em #17164a;filter:drop-shadow(0 .06em 0 #17164a) drop-shadow(0 0 .25em #ffd23f)}
+@media(max-height:520px){body.ny #logo{font-size:40px}}
 </style>
 </head>
 <body>
@@ -63,10 +65,10 @@ button.go{background:var(--go);color:#fff}button.on{outline:3px solid var(--go)}
 <button id="mute" aria-label="Ton an oder aus">🔊</button>
 <div class="p home" id="menu"><h1 id="title">Bruchlandung</h1><p id="info"></p><div class="row"><button class="go" id="start">Losfliegen</button><button id="open">Shop</button><button id="rank">Bestenliste</button><button id="vs1">1v1 Duell</button><button id="opts">Einstellungen</button><div class="duo"><button id="nyopen">🎆 Neujahrs-Shop</button><button id="fwm"></button></div><button id="home">Hauptmenü</button></div><div id="best"></div></div>
 <h2 id="logo" aria-label="Asfoorrrr">Asfoo<i style="animation-delay:0.00s">r</i><i style="animation-delay:0.12s">r</i><i style="animation-delay:0.24s">r</i><i style="animation-delay:0.36s">r</i></h2>
-<div class="p" id="shop" hidden><div class="row" id="tabs"></div><div id="prog" hidden><h1>🎆 Neujahrs-Shop</h1><p id="ptext"></p><div id="track"><div id="bar"><i id="fill"></i></div><button id="mt" style="left:33.33%"></button><button id="mp" style="left:66.67%"></button><button id="mo" style="left:100%"></button></div></div><p>Tippe etwas an, um es anzuprobieren.</p><div id="items"></div><div class="row"><button class="go" id="buy"></button><button id="close">Fertig</button></div></div>
+<div class="p" id="shop" hidden><div class="row" id="tabs"></div><div id="prog" hidden><h1>🎆 Neujahrs-Shop</h1><small>Event bis 12.1.2027</small><p id="ptext"></p><div id="track"><div id="bar"><i id="fill"></i></div><button id="mt" style="left:33.33%"></button><button id="mp" style="left:66.67%"></button><button id="mo" style="left:100%"></button></div></div><p>Tippe etwas an, um es anzuprobieren.</p><div id="items"></div><div class="row"><button class="go" id="buy"></button><button id="close">Fertig</button></div></div>
 <div class="p" id="board" hidden><h1>Bestenliste</h1><p id="sum"></p><div class="bt"><button id="tlocal">Meine Flüge</button><button id="tonline">Online</button></div><div class="bt" id="nameRow" hidden><input id="pname" maxlength="16" placeholder="Dein Name (öffentlich)"><button id="psave">Speichern</button></div><div id="scroll"><table id="runs"></table></div><button class="go" id="bclose">Zurück</button></div>
 <div class="p" id="set" hidden><h1>Einstellungen</h1><label>Lautstärke <input id="svol" type="range" max="100"></label><label>Flugzeuge <input id="shum" type="range" max="100"></label><p>Grafik (Performance-Modus: alte Grafik, mehr FPS)</p><div class="bt"><button id="sperf"></button><button class="go" id="sback">Zurück</button></div></div>
-<div id="ver">V9</div><div id="cd" hidden><svg viewBox="0 0 100 108"><g fill="#ff7a3d"><circle cx="17" cy="16" r="11"/><circle cx="83" cy="16" r="11"/><path d="M24 90l-10 15 8 3 12-12zM76 90l10 15-8 3-12-12z"/></g><g transform="translate(0 4)"><circle cx="50" cy="50" r="46" fill="#1e2a44" stroke="#fff" stroke-width="3"/><circle id="ring" cx="50" cy="50" r="42" fill="none" stroke="#ff7a3d" stroke-width="5" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1.5 16.83"/><line id="hand" x1="50" y1="50" x2="50" y2="16" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="21" fill="#2b3a5c"/><text id="num" x="50" y="63" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">3</text></g></svg><p id="vsn"></p></div><div id="vs"></div><div class="p" id="duel" hidden><h1>Duell</h1><p id="dmsg"></p><div class="bt"><button class="go" id="dagain">Neuer Gegner</button><button id="dback">Abbrechen</button></div></div>
+<div id="ver">V13</div><div id="cd" hidden><svg viewBox="0 0 100 108"><g fill="#ff7a3d"><circle cx="17" cy="16" r="11"/><circle cx="83" cy="16" r="11"/><path d="M24 90l-10 15 8 3 12-12zM76 90l10 15-8 3-12-12z"/></g><g transform="translate(0 4)"><circle cx="50" cy="50" r="46" fill="#1e2a44" stroke="#fff" stroke-width="3"/><circle id="ring" cx="50" cy="50" r="42" fill="none" stroke="#ff7a3d" stroke-width="5" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1.5 16.83"/><line id="hand" x1="50" y1="50" x2="50" y2="16" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="21" fill="#2b3a5c"/><text id="num" x="50" y="63" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">3</text></g></svg><p id="vsn"></p></div><div id="vs"></div><div class="p" id="duel" hidden><h1>Duell</h1><p id="dmsg"></p><div class="bt"><button class="go" id="dagain">Neuer Gegner</button><button id="dback">Abbrechen</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -175,13 +177,13 @@ const win=['#5d6b85','#8a7568','#6f7f8c'].map(c=>{const m=M('#ffffff',.55,.2);m.
 const city=[];for(let i=0;i<60;i++){const h=rnd(2,7.5),o=add(scene,B,win[i%3],[-42+(i%30)*2.9,-14+h/2,i<30?-9:-17],[rnd(1.6,2.5),h,2]);add(o,B,M('#c4664a'),[0,.5,0],[1.05,.25/h,1.05]);city.push(o)}
 const ct={value:0};
 const cloudV='varying vec3 o,q;void main(){q=position;o=(cameraPosition-modelMatrix[3].xyz)/vec3(modelMatrix[0][0],modelMatrix[1][1],modelMatrix[2][2]);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}';
-const cloudF=`uniform float t,seed;varying vec3 o,q;
+const cloudF=`uniform float t,seed,night;varying vec3 o,q;
 float h(vec3 p){return fract(sin(dot(p,vec3(17.1,113.5,41.7)))*43758.5);}
 float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float d(vec3 p){vec3 u=p*vec3(6.,3.,3.)+seed+vec3(t*.08,0.,0.);float f=n(u)*.6+n(u*2.3)*.3+n(u*5.)*.15;return clamp((f-length(p)*1.3)*4.,0.,1.);}
 void main(){vec3 r=normalize(q-o),p=q,c=vec3(0.);float a=0.;
 for(int i=0;i<10;i++){float e=d(p);if(e>0.){float l=clamp(e-d(p+vec3(-.06,.1,.08))+p.y*.6+.3,0.,1.),k=e*.43*(1.-a);c+=k*mix(vec3(.42,.52,.72),vec3(1.,.9,.76),l);a+=k;}p+=r*.125;if(any(greaterThan(abs(p),vec3(.501))))break;}
-if(a<.01)discard;gl_FragColor=vec4(c/a,a*.92);}`;
+if(a<.01)discard;gl_FragColor=vec4(c/a*mix(vec3(1.),vec3(.22,.2,.42),night),a*.92);}`;
 const clouds=[];for(let i=0;i<13;i++){const c=new T.Mesh(B,new T.ShaderMaterial({uniforms:{t:ct,seed:{value:i*7.3}},vertexShader:cloudV,fragmentShader:cloudF,transparent:true,depthWrite:false}));c.scale.set(rnd(8,12),rnd(3.2,5),3);c.position.set(-37+i*5.9,[0,7,-4,10,3][i%5]+rnd(-1,1),rnd(-20,-11));scene.add(c);clouds.push(c)}
 const mrt=new T.WebGLRenderTarget(1,1);mrt.texture.encoding=T.sRGBEncoding;
 const res={value:new T.Vector2(1,1)},mc=new T.PerspectiveCamera(),wclip=[new T.Plane(new T.Vector3(0,1,0),12.45)];
@@ -196,7 +198,7 @@ add(scene,new T.PlaneGeometry(220,90),water,[0,-12.4,-20],0,[-1.5708,0,0]);
 const disc=new T.Mesh(S,new T.MeshBasicMaterial({color:0xfff4d0,fog:false,toneMapped:false,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));disc.scale.setScalar(2.4);disc.renderOrder=10;scene.add(disc);
 const fogMat=seed=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:ct,seed:{value:seed}},
 vertexShader:'varying vec3 wp;varying vec4 cp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;cp=projectionMatrix*viewMatrix*vec4(wp,1.);gl_Position=cp;}',
-fragmentShader:`uniform float t,seed;varying vec3 wp;varying vec4 cp;
+fragmentShader:`uniform float t,seed,night;varying vec3 wp;varying vec4 cp;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 uv=cp.xy/cp.w*.5+.5,p=wp.xy*vec2(.12,.2)+seed+vec2(t*.12,0.);
@@ -205,7 +207,7 @@ float g=exp(-length(uv-vec2(.07,.9))*2.4);
 float ray=.7+.3*n(vec2(atan(uv.y-.9,uv.x-.07)*14.,t*.2));
 float a=(.12+.55*f)*smoothstep(11.,-9.,wp.y)+g*.34*ray*(.6+.4*f);
 a=min(a,.72)*smoothstep(13.,9.,wp.y);
-gl_FragColor=vec4(mix(vec3(.62,.72,.86),vec3(1.,.83,.58),clamp(g*1.6,0.,1.)),a);}`});
+gl_FragColor=vec4(mix(mix(vec3(.62,.72,.86),vec3(1.,.83,.58),clamp(g*1.6,0.,1.)),vec3(.1,.08,.24),night),a);}`});
 const fogs=[];[-4.5,-13,-19].forEach((z,i)=>{const o=new T.Mesh(new T.PlaneGeometry(140,30),fogMat(i*19.7));o.position.set(0,-2,z);scene.add(o);fogs.push(o)});
 const fancy=[...clouds],old=[],white=M('#ffffff',1);white.transparent=true;white.opacity=.85;white.emissive=col('#5a6674');
 for(let i=0;i<9;i++){const c=new T.Group();for(let j=0;j<5;j++){const s=rnd(.6,1.3);add(c,S,white,[j*.9-1.8,rnd(-.2,.3),rnd(-.5,.5)],[s,s*.65,s])}c.position.set(-35+i*8.5,rnd(-2,9),rnd(-20,-10));c.visible=false;scene.add(c);clouds.push(c);old.push(c)}
@@ -220,6 +222,8 @@ t:['Trails',[['none','Ohne',0],['ny','Feuerwerk',100],['feather','Federn',40],['
 p:['Flugzeuge',[['air','Airline',0,'#f4f6f9','#1f5fbf',.35],['ny','Neujahr',500,'#ffffff','#ffd23f',.3],['retro','Retro',60,'#f2dfb5','#c93f2c',.1],['army','Tarnfarbe',100,'#69744b','#3d452e',.1],['candy','Bonbon',160,'#ff9ecb','#35d0c4',.2],['gold','Gold',350,'#ffc447','#fff0b0',1]]]};
 let save={coins:0,fw:0,fwm:false,best:0,runs:[],total:0,own:['onone','tnone','pair'],use:{o:'none',t:'none',p:'air'}};
 try{save={...save,...JSON.parse(localStorage.getItem('taubenflug')||'{}')}}catch(e){}
+// Ob das Neujahrs-Event läuft, sagt der Server (asf_event_live). Ohne Antwort ist es aus.
+let LIVE=false;
 const store=()=>{try{localStorage.setItem('taubenflug',JSON.stringify(save))}catch(e){}};
 let look={...save.use};
 const FWC=['#ff4d6d','#ffd23f','#5ee7ff','#b388ff','#7dff8a'];
@@ -244,7 +248,7 @@ const NY=[['t','Trail',100],['p','Flugzeug',500],['o','Taube',2500]],owned=k=>sa
 function renderShop(){$('tabs').innerHTML='';$('tabs').hidden=nyShop;$('prog').hidden=!nyShop;$('items').hidden=nyShop;
 for(const k in SHOP){const b=document.createElement('button');b.textContent=SHOP[k][0];if(k==tab)b.className='on';b.onclick=()=>{tab=k;look={...save.use};apply();renderShop()};$('tabs').append(b)}
 const top=$('items').scrollTop;$('items').innerHTML='';
-const list=nyShop?NY.map(([k])=>[k,SHOP[k][1].find(i=>i[0]=='ny')]):SHOP[tab][1].filter(i=>i[0]!='ny').map(i=>[tab,i]);
+const list=nyShop?NY.map(([k])=>[k,SHOP[k][1].find(i=>i[0]=='ny')]):SHOP[tab][1].filter(i=>i[0]!='ny'||!LIVE&&save.own.includes(tab+'ny')).map(i=>[tab,i]);
 for(const[k,[id,name,price]]of list){const b=document.createElement('button'),has=save.own.includes(k+id),f=id=='ny',can=f&&!has&&save.fw>=price;
 b.innerHTML=(nyShop?NY.find(n=>n[0]==k)[1]:name)+'<small>'+(save.use[k]==id?'Ausgerüstet':has?'Gekauft':can?'Kaufbar!':(f?'🎆 ':'🪙 ')+price)+'</small>';
 if(k==tab&&look[k]==id)b.className='on';if(can)b.classList.add('can');
@@ -260,8 +264,8 @@ const next=NY.find(([k,,c])=>!owned(k)&&save.fw<c),can=NY.filter(([k,,c])=>!owne
 $('ptext').textContent=`Du hast 🎆 ${save.fw}. `+(can.length?`Jetzt kaufbar: ${can.join(', ')}.`:next?`Noch ${next[2]-save.fw} bis: ${next[1]}.`:'Alles gekauft!')}
 const[id,,price]=SHOP[tab][1].find(i=>i[0]==look[tab]),has=save.own.includes(tab+id),buy=$('buy'),cur=id=='ny'?'fw':'coins';
 buy.hidden=save.use[tab]==id;buy.disabled=!has&&save[cur]<price;buy.textContent=has?'Anlegen':buy.disabled?`Noch ${price-save[cur]} ${id=='ny'?'Feuerwerk':'Münzen'} nötig`:`Kaufen für ${id=='ny'?'🎆':'🪙'} ${price}`;
-buy.onclick=()=>{audio();play(has?'click':'buy');if(!has){save[cur]-=price;save.own.push(tab+id)}save.use[tab]=id;store();hud();renderShop()}}
-function hud(){$('score').textContent=state=='play'||state=='over'?score:'';$('money').textContent='🪙 '+save.coins+'\n🎆 '+save.fw;$('fwm').textContent='🎆 Nur Feuerwerk: '+(save.fwm?'An':'Aus');$('best').textContent=save.best?'Dein Rekord: '+save.best:'Tippen oder Leertaste zum Flattern'}
+buy.onclick=async()=>{const k=tab;if(id=='ny'&&!has&&(await checkEvent()!==true||save.own.includes(k+id)))return;audio();play(has?'click':'buy');if(!has){save[cur]-=price;save.own.push(tab+id)}save.use[tab]=id;store();hud();renderShop()}}
+function hud(){$('score').textContent=state=='play'||state=='over'?score:'';$('money').textContent='🪙 '+save.coins+(LIVE?'\n🎆 '+save.fw:'');$('fwm').hidden=$('nyopen').hidden=!LIVE;$('fwm').textContent='🎆 Nur Feuerwerk: '+(save.fwm?'An':'Aus');$('best').textContent=save.best?'Dein Rekord: '+save.best:'Tippen oder Leertaste zum Flattern'}
 
 // Trail
 const tg={feather:[S,[.18,.03,.08]],star:[new T.OctahedronGeometry(1),[.13,.13,.13]],fire:[S,[.17,.17,.17]],rainbow:[B,[.3,.34,.08]],ny:[new T.OctahedronGeometry(1),[.16,.16,.16]]};
@@ -282,13 +286,13 @@ const uuid=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^cr
 const esc=v=>String(v).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 let onlineTab=false;
 async function submit(){const r=save.runs[0];if(!save.name||!r)return;if(!save.pid){save.pid=uuid();store()}
-await api('rpc/asf_submit',{p_id:save.pid,p_name:save.name,p_distance:r.d,p_duration:Math.round(r.s),p_coins:save.coins})}
+await api('rpc/asf_submit',{p_id:save.pid,p_name:save.name,p_distance:r.d,p_duration:Math.round(r.s),p_coins:save.coins});await api('rpc/asf_submit_fw',{p_id:save.pid,p_fw:save.fw})}
 async function online(){onlineTab=true;$('nameRow').hidden=false;$('pname').value=save.name||'';$('runs').innerHTML='<tr><td>Lädt …</td></tr>';
-try{await submit();const l=await api('asfoorrrr_scores?select=name,distance,duration,coins&order=distance.desc&limit=20');if(!onlineTab)return;
-$('runs').innerHTML=l.length?'<tr><th>Platz<th>Name<th>Strecke<th>Zeit<th>Geld</tr>'+l.map((r,i)=>`<tr><td>${i+1}<td>${esc(r.name)}<td>${+r.distance} m<td>${clock(r.duration)}<td>🪙 ${+r.coins}</tr>`).join(''):'<tr><td>Noch keine Einträge. Speichere deinen Namen und flieg los!</td></tr>'}
+try{await submit();const l=await api('asfoorrrr_scores?select=name,distance,duration,coins,fireworks&order=distance.desc&limit=20');if(!onlineTab)return;
+$('runs').innerHTML=l.length?'<tr><th>Platz<th>Name<th>Strecke<th>Zeit<th>Geld<th>🎆</tr>'+l.map((r,i)=>`<tr><td>${i+1}<td>${esc(r.name)}<td>${+r.distance} m<td>${clock(r.duration)}<td>🪙 ${+r.coins}<td>${+r.fireworks}</tr>`).join(''):'<tr><td>Noch keine Einträge. Speichere deinen Namen und flieg los!</td></tr>'}
 catch(e){if(onlineTab)$('runs').innerHTML='<tr><td>Online-Bestenliste gerade nicht erreichbar.</td></tr>'}}
-function showBoard(){onlineTab=false;$('nameRow').hidden=true;state='board';clearWaves();$('menu').hidden=true;$('board').hidden=false;hud();$('sum').textContent=`Insgesamt gespielt: ${clock(save.total)} Min. Guthaben: 🪙 ${save.coins}`;
-$('runs').innerHTML=save.runs.length?'<tr><th>Platz<th>Strecke<th>Zeit<th>Verdient</tr>'+save.runs.map((r,i)=>`<tr><td>${i+1}<td>${r.d} m<td>${clock(r.s)}<td>🪙 ${r.c}</tr>`).join(''):'<tr><td>Noch keine Flüge. Flieg eine Runde!</td></tr>'}
+function showBoard(){onlineTab=false;$('nameRow').hidden=true;state='board';clearWaves();$('menu').hidden=true;$('board').hidden=false;hud();$('sum').textContent=`Insgesamt gespielt: ${clock(save.total)} Min. Guthaben: 🪙 ${save.coins} 🎆 ${save.fw}`;
+$('runs').innerHTML=save.runs.length?'<tr><th>Platz<th>Strecke<th>Zeit<th>Münzen<th>🎆</tr>'+save.runs.map((r,i)=>`<tr><td>${i+1}<td>${r.d} m<td>${clock(r.s)}<td>🪙 ${r.c}<td>${r.f||0}</tr>`).join(''):'<tr><td>Noch keine Flüge. Flieg eine Runde!</td></tr>'}
 function clearWaves(){waves.forEach(w=>w.objs.forEach(o=>scene.remove(o)));waves=[]}
 let AC,buf,hum,master,muted=false;
 function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C;master=AC.createGain();master.gain.value=save.vol??1;master.connect(AC.destination);for(const n of['pipe','scream'])fetch(n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>AC.decodeAudioData(b,x=>clip[n]=x)).catch(()=>{});buf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -299,6 +303,7 @@ function noise(type,a,b,d,v){const s=AC.createBufferSource(),f=AC.createBiquadFi
 const clip={},live=[];
 function sample(n){if(!clip[n])return false;const o=AC.createBufferSource();o.buffer=clip[n];o.connect(master);o.start();live.push(o);return true}
 const SFX={click(){tone('triangle',750,420,.07,.35)},
+boom(){noise('lowpass',1200,80,.5,.6);noise('highpass',4000,7000,.35,.15)},
 coin(){tone('square',988,990,.09,.12);setTimeout(()=>tone('square',1319,1320,.25,.12),80)},
 buy(){noise('highpass',3000,6000,.12,.4);[523,659,784,1047].forEach((n,i)=>setTimeout(()=>tone('triangle',n,n,.28,.3),90+i*90))},
 flap(){noise('bandpass',500,1700,.17,.6);tone('sine',300,620,.12,.14)},
@@ -312,15 +317,16 @@ $('mute').onclick=e=>{e.target.blur();muted=!muted;e.target.textContent=muted?'�
 const startSnd=new Audio('start.mp3');startSnd.preload='auto';
 function start(){audio();live.splice(0).forEach(o=>o.stop());startSnd.muted=muted;startSnd.volume=save.vol??1;startSnd.currentTime=0;startSnd.play().catch(()=>{});play('flap');clearWaves();state='play';y=0;vy=6;score=earned=efw=0;spawn=0;dist=0;t0=performance.now();splashed=false;puff();$('menu').hidden=$('shop').hidden=true;hud()}
 function flap(){if(state=='play'){vy=7;play('flap');puff()}else if(state=='menu')start()}
-function record(){const dur=(performance.now()-t0)/1000;save.total+=dur;save.runs=[...save.runs,{d:Math.round(dist),s:dur,c:earned}].sort((a,b)=>b.d-a.d).slice(0,10);setTimeout(()=>submit().catch(()=>{}),0)}
+function record(){const dur=(performance.now()-t0)/1000;save.total+=dur;save.runs=[...save.runs,{d:Math.round(dist),s:dur,c:earned,f:efw}].sort((a,b)=>b.d-a.d).slice(0,10);setTimeout(()=>submit().catch(()=>{}),0)}
 function die(hit){record();if(D&&D.on&&!D.done){D.mT=D.T;dpanel('Abgestürzt! Warte auf das Ergebnis …')}
 if(hit){burst(-3,y,40,['#8993a8','#e8edf5','#475066'],6,5,.14,1,true);burst(-3,y,30,['#ffd23f','#ff7a1a','#ffffff'],11,9,.07);burst(-3,y,12,['#5a5f69'],2,-2,.32,1)}if(hit)play('hit');setTimeout(()=>play('scream'),hit?500:0);state='over';vy=4;save.best=Math.max(save.best,score);store();setTimeout(()=>{if(state!='over'||D&&D.on)return;$('title').textContent='Bruchlandung';$('info').textContent=`${Math.round(dist)} m, ${score} Punkte, ${earned} Münzen und ${efw} Feuerwerk verdient. Rekord: ${save.best}`;$('start').textContent='Nochmal fliegen';$('menu').classList.remove('home');$('menu').hidden=false},700)}
 const rg=cyl(.17,.17,.55),tg2=cyl(0,.25,.32),sg=cyl(.035,.035,.5),red2=M('#e0273f',.35,.3);
 function rocket(x,c){const g=new T.Group();add(g,rg,red2,[0,0,0]);add(g,tg2,gold,[0,.43,0]);add(g,sg,gold,[0,-.48,0]);add(g,rg,gold,[0,0,0],[1.08,.18,1.08]);g.rotation.z=-.4;g.position.set(x,c,0);scene.add(g);return g}
-function newWave(x){const isFw=save.fwm||Math.random()<.3;const gap=Math.max(4.3,5.4-score*.04),c=pick(-3,3),up=plane(),low=plane(),coin=isFw?rocket(x,c):add(scene,coinG,gold,[x,c,0]);
+const flying=[];function launch(py){const m=rocket(-3,py);m.rotation.z=0;flying.push({m,t:0,v:7})}
+function newWave(x){const isFw=LIVE&&(save.fwm||Math.random()<.3);const gap=Math.max(4.3,5.4-score*.04),c=pick(-3,3),up=plane(),low=plane(),coin=isFw?rocket(x,c):add(scene,coinG,gold,[x,c,0]);
 up.position.set(x,c+gap/2+.6,0);low.position.set(x,c-gap/2-1,0);scene.add(up,low);waves.push({x,objs:[up,low,coin],ys:[up.position.y,low.position.y,c],t:pick(0,6),coin,isFw,got:false,passed:false})}
 function hits(p){const dx=bird.position.x-p.position.x,dy=y-p.position.y,cx=Math.max(-1.9,Math.min(2.3,dx));return Math.hypot(dx-cx,dy)<.85||(dx>1.8&&dx<3.1&&dy>0&&dy<1.8)}
-function gain(n,f=save.fwm){if(f){save.fw+=n;efw+=n}else{save.coins+=n;earned+=n}store();hud()}
+function gain(n,f=LIVE&&save.fwm){if(f){save.fw+=n;efw+=n}else{save.coins+=n;earned+=n}store();hud()}
 
 let D=null,lobby=null,sb=null;
 const pick=(a,b)=>a+(D&&D.on?D.rng():Math.random())*(b-a);
@@ -386,14 +392,14 @@ $('close').onclick=()=>{look={...save.use};apply();goHome()};
 R.domElement.addEventListener('pointerdown',flap);
 addEventListener('keydown',e=>{if(e.code=='Space'||e.code=='ArrowUp'){e.preventDefault();if(!e.repeat&&state!='shop')flap()}});
 const rt=new (R.capabilities.isWebGL2?T.WebGLMultisampleRenderTarget:T.WebGLRenderTarget)(1,1);rt.texture.encoding=T.sRGBEncoding;rt.samples=2;
-const post=new T.ShaderMaterial({depthTest:false,uniforms:{tex:{value:rt.texture},asp:{value:1},t:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D tex;uniform float asp,t;varying vec2 v;
+const post=new T.ShaderMaterial({depthTest:false,uniforms:{tex:{value:rt.texture},asp:{value:1},t:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D tex;uniform float asp,t,night;varying vec2 v;
 void main(){vec2 sun=vec2(.07,.9),p=v,k=(sun-v)/20.,asq=vec2(asp,1.);vec3 c=texture2D(tex,v).rgb;float r=0.,w=1.;
 for(int i=0;i<20;i++){p+=k;r+=smoothstep(.8,1.,dot(texture2D(tex,p).rgb,vec3(.3,.6,.1)))*smoothstep(.2,0.,length((p-sun)*asq))*w;w*=.953;}
 vec2 q=(v-sun)*asq;float a=atan(q.y,q.x);r*=(.7+.3*sin(a*13.+t*.3)*sin(a*7.-t*.2))*.2;
 vec3 gb=vec3(0.);for(int j=0;j<10;j++){float an=float(j)*2.39996,ra=.006+float(j)*.0035;gb+=max(texture2D(tex,v+vec2(cos(an)/asp,sin(an))*ra).rgb-.72,0.);}
 c+=gb*vec3(1.,.85,.62)*.25*(1.-c);
 float L=length(q),beam=pow(.5+.5*sin(a*18.+sin(a*7.+t*.2)*2.),3.)*smoothstep(1.2,.05,L);
-c+=vec3(1.,.8,.5)*(r+beam*.24+exp(-L*7.)*.5)*(1.-c);
+c+=vec3(1.,.8,.5)*(r+beam*.24+exp(-L*7.)*.5)*(1.-c)*(1.-night);
 c=mix(c,c*c*(3.-2.*c),.35);float l=dot(c,vec3(.3,.6,.1));c=mix(vec3(l),c,1.08);
 c*=mix(vec3(.9,1.01,1.1),vec3(1.09,1.01,.9),smoothstep(.2,.8,l));
 c*=1.-.35*smoothstep(.35,.85,length(v-.5))*smoothstep(.05,.5,L);
@@ -411,6 +417,23 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button'
 let last=0;
 const glowTex=canvasTex(64,64,c=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.35,'#fffa');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(0,0,64,64)});
 const glows=[0,1,2,3].map(()=>{const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false})),l=new T.PointLight('#ffffff',0,8,2);s.visible=false;scene.add(s,l);return{s,l,t:0,a:0,c:FWC[0]}});
+// Nachthimmel mit Feuerwerk, nur während des Events
+const NIGHT={value:0};post.uniforms.night=NIGHT;
+[...fogs,...fancy].forEach(o=>o.traverse(m=>{if(m.material&&m.material.uniforms)m.material.uniforms.night=NIGHT}));
+const nsky=g=>{const h=g.canvas.height,w=g.canvas.width,l=g.createLinearGradient(0,0,0,h);[[0,'#050722'],[.55,'#15164a'],[.8,'#47276b'],[1,'#1a1730']].forEach(x=>l.addColorStop(...x));g.fillStyle=l;g.fillRect(0,0,w,h);for(let i=0;i<170;i++){g.fillStyle=`rgba(255,255,255,${.3+Math.random()*.7})`;g.fillRect(Math.random()*w,Math.random()*h*.7,1,1)}};
+const nenv=canvasTex(512,256,nsky);nenv.mapping=T.EquirectangularReflectionMapping;
+const day={bg:scene.background,env:scene.environment},nbg=canvasTex(256,512,nsky),nightEnv=new T.PMREMGenerator(R).fromEquirectangular(nenv).texture,lamps=[],sunCol=disc.material.color.clone(),whiteCol=white.color.clone(),whiteGlow=white.emissive.clone();
+scene.traverse(o=>{if(o.isLight&&!o.isPointLight)lamps.push([o,o.intensity,o.color.clone()])});
+const skyFw=[0,1,2,3,4].map(i=>{const geo=new T.BufferGeometry(),dir=[];for(let j=0;j<90;j++){const a=Math.random()*6.283,q=.35+Math.sqrt(Math.random())*.65;dir.push(Math.cos(a)*q,Math.sin(a)*q)}
+geo.setAttribute('position',new T.BufferAttribute(new Float32Array(270),3));const pts=new T.Points(geo,new T.PointsMaterial({size:.8,map:glowTex,transparent:true,depthWrite:false,fog:false,blending:T.AdditiveBlending}));pts.visible=false;pts.frustumCulled=false;scene.add(pts);return{pts,dir,t:-i*.45,x:0,y:0,R:0}});
+function setNight(v){NIGHT.value=v?1:0;scene.background=v?nbg:day.bg;scene.environment=v?nightEnv:day.env;
+for(const[l,i,c]of lamps){l.intensity=v?i*.55:i;l.color.copy(c);if(v)l.color.multiply(col('#a9b4ff'))}
+disc.material.color.copy(v?col('#8f9ddb'):sunCol);white.color.copy(v?col('#3d3a66'):whiteCol);white.emissive.copy(v?col('#14122b'):whiteGlow);
+for(const m of win){m.emissiveMap=v?m.map:null;m.emissive.set(v?'#ffb45a':'#000000');m.emissiveIntensity=.45;m.needsUpdate=true}}
+function skyStep(dt){for(const f of skyFw){if(!NIGHT.value){f.pts.visible=false;continue}f.t+=dt;
+if(f.t>1.8){f.t=-Math.random();f.x=(Math.random()-.5)*15;f.y=Math.random()*10;f.R=2.5+Math.random()*3.5;f.pts.material.color.set(FWC[Math.random()*5|0])}
+f.pts.visible=f.t>0&&f.R>0;if(!f.pts.visible)continue;const k=1-Math.pow(1-f.t/1.8,3),a=f.pts.geometry.attributes.position;
+for(let j=0;j<90;j++)a.setXYZ(j,f.x+f.dir[j*2]*f.R*k,f.y+f.dir[j*2+1]*f.R*k-f.t*f.t*.6,-26);a.needsUpdate=true;f.pts.material.opacity=1-f.t/1.8}}
 // Feuerwerk mit Licht: Leuchtschein, Blitzlicht und kleine Explosionen
 function nyFx(k,o,dx,size,dt){const f=glows[k];f.l.visible=!low;f.s.visible=!!o;if(!o){f.l.intensity=0;return}
 const x=o.position.x+dx,py=o.position.y;
@@ -429,7 +452,7 @@ wings.forEach((w,i)=>w.rotation.x=(i?1:-1)*-(state=='shop'?1.15+Math.sin(time*3)
 if(playing){spawn-=speed*dt;if(spawn<=0){newWave(D&&D.on?20:Math.max(edge,8)+4);spawn=9.5}
 for(const w of waves){w.x-=speed*dt;w.t+=dt;const amp=Math.min(.7+score*.06,1.6),m=Math.sin(w.t*2)*amp,tilt=Math.cos(w.t*2)*amp*.13,wob=Math.sin(w.t*3.3)*.2;
 w.objs.forEach((o,i)=>{o.position.set(w.x,w.ys[i]+m+(i==0?wob:i==1?-wob:0),0);if(i<2){o.rotation.set(Math.sin(w.t*2.6+i*2)*.18,0,-tilt);o.userData.f.forEach(f=>f.rotation.x+=dt*22)}});w.coin.rotation.y+=dt*4;
-if(!w.got&&Math.hypot(w.x+3,w.coin.position.y-y)<.95){w.got=true;w.coin.visible=false;gain(5,w.isFw);play('coin');if(w.isFw)burst(-3,y,28,FWC,7,4,.11)}
+if(!w.got&&Math.hypot(w.x+3,w.coin.position.y-y)<.95){w.got=true;w.coin.visible=false;gain(5,w.isFw);play('coin');if(w.isFw)launch(w.coin.position.y)}
 if(!w.whoosh&&w.x<0){w.whoosh=true;play('whoosh')}
 if(!w.passed&&w.x<-5){w.passed=true;score++;gain(1)}
 if(state=='play'&&(hits(w.objs[0])||hits(w.objs[1])))die(true)}
@@ -437,11 +460,13 @@ while(waves[0]&&waves[0].x<-edge-8)waves.shift().objs.forEach(o=>scene.remove(o)
 if(hum){const n=Math.min(12,...waves.map(w=>Math.abs(w.x+3)));hum.gain.setTargetAtTime(state=='play'?(1-n/12)*.2*(save.hum??1):0,AC.currentTime,.1)}
 for(const o of city){o.position.x-=speed*dt*(o.position.z<-12?.2:.4);if(o.position.x<-44)o.position.x+=87}
 for(const c of clouds){c.position.x-=(speed*.15+.2)*dt;if(c.position.x<-40)c.position.x+=76}
-if(state=='menu'&&Math.random()<dt*1.2)burst(Math.random()*8-4,2+Math.random()*3,24,[FWC[Math.random()*5|0],'#ffffff'],4,2,.1);
+if(LIVE&&state=='menu'&&Math.random()<dt*1.2)burst(Math.random()*8-4,2+Math.random()*3,24,[FWC[Math.random()*5|0],'#ffffff'],4,2,.1);
 trailT-=dt;if(state!='over'&&state!='menu'&&trailT<=0){trailT=.045;emit()}
 for(const o of parts)if(o.visible){o.life-=dt*1.6;o.position.x-=Math.max(speed,4)*dt;if(o.kind=='fire')o.position.y+=dt*.6;if(o.kind=='feather'){o.position.y-=dt*.5;o.rotation.z+=dt*3}o.material.opacity=o.life;o.scale.set(...o.base).multiplyScalar(o.kind=='rainbow'?1:.4+o.life*.6);if(o.life<=0)o.visible=false}
 if(state=='over'){if(!splashed&&y<-7.6){splashed=true;burst(-3,-8,50,['#ffffff','#bfe2ff','#8993a8'],6,14,.17,8)}else if(y>-8&&Math.random()<.4)burst(-3,y,1,['#c3cada'],1.5,1,.12,1,true)}
-stepFx(dt,speed);ct.value=time;ripple.offset.x+=dt*(speed*.03+.02);
+for(let i=flying.length;i--;){const f=flying[i],q=f.m.position;f.t+=dt;f.v+=14*dt;q.y+=f.v*dt;q.x+=dt*1.5;burst(q.x,q.y-.5,2,['#ffd23f','#ff7a1a'],1,3,.08);
+if(f.t>.5||q.y>6){burst(q.x,q.y,40,[FWC[Math.random()*5|0],'#ffffff'],8,4,.13);burst(q.x,q.y,24,FWC,4,3,.09);play('boom');scene.remove(f.m);flying.splice(i,1)}}
+stepFx(dt,speed);skyStep(dt);ct.value=time;ripple.offset.x+=dt*(speed*.03+.02);
 if(D&&D.g)duelStep(dt);
 const sit=state=='menu';legs.visible=sit;wings.forEach((w,i)=>{w.rotation.y=sit?(i?-1.35:1.35):0;w.position.z=(i?1:-1)*(sit?.4:.3);if(sit)w.rotation.x=0});
 deco.forEach((o,i)=>{o.visible=sit;o.position.set(14-(time*(2+i)+i*13+6)%28,i?-3.5:4.5,-9-i*3);o.userData.f.forEach(p=>p.rotation.x+=dt*22)});
@@ -464,6 +489,12 @@ if(n%48==0){ri^=1;cubes[ri].update(R,scene);shiny.forEach(m=>m.envMap=cubes[ri].
 mc.copy(cam);mc.position.y=-24.8-cam.position.y;mc.lookAt(0,-24.8-ly,0);R.setRenderTarget(mrt);R.render(scene,mc);
 water.visible=true;fogs.forEach(o=>o.visible=true)}
 R.setRenderTarget(rt);R.render(scene,cam);R.setRenderTarget(null);post.uniforms.t.value=time;R.render(quad,qc)}
+const plainLogo=$('logo').innerHTML;
+function setLive(v){if(v===LIVE)return;LIVE=v;setNight(v);document.body.classList.toggle('ny',v);
+$('logo').innerHTML=v?[...'Asfoorrrr'].map((c,i)=>`<i style="color:${FWC[(i+1)%5]};${i<5?'animation:none':'animation-delay:'+i*.12+'s'}">${c}</i>`).join(''):plainLogo;
+if(!v&&nyShop&&state=='shop'){look={...save.use};apply();goHome()}else{hud();if(state=='shop')renderShop()}}
+async function checkEvent(){try{const v=await api('rpc/asf_event_live',{})===true;setLive(v);return v}catch(e){return null}}
+checkEvent();setInterval(checkEvent,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)checkEvent()});
 requestAnimationFrame(loop);
 </script>
 </body>
